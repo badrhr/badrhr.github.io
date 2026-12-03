@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badr Hirchoua</title>
+<meta name="description" content="Badr Hirchoua — Professor at ENSAM Casablanca (Hassan II University). Research in deep reinforcement learning, multi-agent systems, LLM fine-tuning and quantitative finance.">
+<meta name="author" content="Badr Hirchoua">
+<meta property="og:title" content="Badr Hirchoua">
+<meta property="og:description" content="Professor at ENSAM Casablanca. Deep reinforcement learning, multi-agent systems, efficient LLM adaptation.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfdfc;
+    --fg: #1f2328;
+    --muted: #5f6670;
+    --rule: #e6e4df;
+    --accent: #8a1c2b;
+    --accent-soft: #f6ecec;
+    --code-bg: #f4f3f0;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141517; --fg: #e6e6e3; --muted: #9aa0a6; --rule: #2c2e33;
+      --accent: #e0848f; --accent-soft: #2a1d20; --code-bg: #1d1f23;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.65 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header / nav */
+  header.site {
+    border-bottom: 1px solid var(--rule);
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(150%) blur(6px);
+  }
+  header.site .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px; font-family: var(--sans);
+  }
+  .brand { font-weight: 600; color: var(--fg); font-size: 16px; letter-spacing: .01em; }
+  nav a { color: var(--muted); font-size: 14.5px; margin-left: 22px; }
+  nav a:hover { color: var(--fg); text-decoration: none; }
+  @media (max-width: 640px) { nav a.opt { display: none; } nav a { margin-left: 14px; } }
+
+  /* Intro */
+  .intro { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 56px 0 24px; align-items: start; }
+  @media (max-width: 680px) { .intro { grid-template-columns: 1fr; gap: 24px; padding-top: 36px; } }
+  .photo {
+    width: 200px; height: 200px; border-radius: 6px; object-fit: cover;
+    background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
+    font: 600 56px var(--sans); color: var(--accent); overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { font: 600 38px/1.15 var(--serif); margin: 0 0 6px; letter-spacing: -.01em; }
+  .role { font-family: var(--sans); color: var(--muted); font-size: 15px; line-height: 1.55; margin-bottom: 18px; }
+  .links { font-family: var(--sans); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .links a {
+    border: 1px solid var(--rule); border-radius: 999px; padding: 4px 12px; color: var(--fg);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .links svg { width: 14px; height: 14px; fill: currentColor; }
+
+  section { padding: 28px 0; border-top: 1px solid var(--rule); }
+  section:first-of-type { border-top: 0; }
+  h2 {
+    font: 600 13px var(--sans); text-transform: uppercase; letter-spacing: .12em;
+    color: var(--muted); margin: 8px 0 18px;
+  }
+  p { margin: 0 0 14px; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--sans); font-size: 13.5px; }
+  .tags span { background: var(--accent-soft); color: var(--accent); padding: 3px 10px; border-radius: 4px; }
+
+  /* Updates */
+  table.updates { width: 100%; border-collapse: collapse; }
+  table.updates td { padding: 7px 0; vertical-align: top; border-bottom: 1px dashed var(--rule); }
+  table.updates tr:last-child td { border-bottom: 0; }
+  table.updates td.date { width: 110px; font: 500 13.5px var(--sans); color: var(--muted); padding-top: 10px; white-space: nowrap; }
+
+  /* Publications */
+  .pub-tools { font-family: var(--sans); font-size: 13.5px; display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 18px; }
+  .pub-tools button {
+    font: inherit; background: none; border: 1px solid var(--rule); color: var(--muted);
+    padding: 3px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .pub-tools button.on, .pub-tools button:hover { border-color: var(--accent); color: var(--accent); }
+  .year { font: 600 15px var(--sans); color: var(--muted); margin: 26px 0 8px; }
+  ol.pubs { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+  ol.pubs li { padding: 10px 0 12px; display: grid; grid-template-columns: 34px minmax(0, 1fr); }
+  .num { font: 500 13px var(--sans); color: var(--muted); padding-top: 4px; }
+  .ptitle { font-weight: 600; line-height: 1.4; }
+  .authors { color: var(--fg); font-size: 15.5px; }
+  .authors .me { font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+  .venue { font-style: italic; color: var(--muted); font-size: 15.5px; }
+  .plinks { font-family: var(--sans); font-size: 13px; margin-top: 4px; }
+  .plinks a, .plinks button {
+    font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; margin-right: 14px;
+  }
+  .badge { font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--rule); padding: 0 6px; border-radius: 3px; margin-left: 6px; vertical-align: 2px; }
+  pre.bib {
+    display: none; background: var(--code-bg); border-radius: 5px; padding: 12px 14px; margin: 8px 0 0;
+    font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-x: auto; white-space: pre;
+  }
+  pre.bib.open { display: block; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 36px; }
+  @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+  ul.plain { padding-left: 18px; margin: 0; }
+  ul.plain li { margin-bottom: 4px; }
+
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 48px; font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#">Badr Hirchoua</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#updates" class="opt">Updates</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching" class="opt">Teaching</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="intro">
+    <!-- Put your photo at assets/profile.jpg; initials show until then. -->
+    <div class="photo" id="photo">BH</div>
+    <div>
+      <h1>Badr Hirchoua</h1>
+      <div class="role">
+        Professor of Computer Science &amp; AI<br>
+        ENSAM Casablanca, Hassan II University, Morocco
+      </div>
+      <p>
+        I work on <strong>deep reinforcement learning</strong> and how learning agents can make
+        robust decisions in noisy, non-stationary environments, with a strong focus on
+        <strong>quantitative finance</strong>. My recent work also covers multi-agent systems,
+        graph representation learning, and parameter-efficient adaptation of large language models.
+      </p>
+      <div class="links">
+        <a href="mailto:badr.hirchoua@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>Email</a>
+        <a href="https://www.linkedin.com/in/xproce/"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.12 1.43-2.12 2.9V21H9z"/></svg>LinkedIn</a>
+        <a href="https://www.researchgate.net/profile/Badr-Hirchoua/research"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3V3zm5.2 4.5v9h1.6v-3.6h1.1l2.2 3.6h1.9l-2.5-3.9c1.2-.4 1.9-1.3 1.9-2.6 0-1.6-1.2-2.5-3.1-2.5H8.2zm1.6 1.3h1.2c1 0 1.6.4 1.6 1.2 0 .9-.6 1.3-1.6 1.3H9.8V8.8z"/></svg>ResearchGate</a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=57200044095"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.4 4.5c1.6 0 2.9.5 3.8 1.3l-1.1 1.3c-.7-.6-1.6-.9-2.6-.9-1.3 0-2.1.6-2.1 1.5 0 2.3 6.1 1.2 6.1 5.2 0 1.9-1.6 3.4-4.2 3.4-1.8 0-3.4-.6-4.4-1.6l1.1-1.3c.9.8 2 1.2 3.3 1.2 1.4 0 2.3-.6 2.3-1.6 0-2.4-6.1-1.2-6.1-5.1 0-1.8 1.5-3.4 3.9-3.4z"/></svg>Scopus</a>
+        <a href="https://orcid.org/0000-0002-7843-041X"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.3 7.2a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zM7.6 10h1.4v7H7.6v-7zm3 0h3.1c2.4 0 3.9 1.6 3.9 3.5S15.1 17 12.7 17h-3.1v-7zm1.4 1.3v4.4h1.6c1.6 0 2.4-1 2.4-2.2s-.8-2.2-2.4-2.2H12z"/></svg>ORCID</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>
+      I am a professor at the École Nationale Supérieure d'Arts et Métiers (ENSAM) Casablanca,
+      Hassan II University, where I coordinate the <strong>IAGI</strong> program
+      (Intelligence Artificielle et Génie Informatique). I lead the <strong>XLabs</strong> research team within the
+      <strong>AIMCE Laboratory</strong>, where we study decision-making agents, representation learning, and
+      trustworthy AI for finance, security and healthcare.
+    </p>
+    <p>
+      My work combines reinforcement learning methods (PPO, DQN, A2C, MADDPG and model-based variants) with
+      deep generative and sequential models. Recent topics include explainable and counterfactual analysis of trading agents,
+      concept-drift-aware intrusion detection, random-walk graph embeddings for link prediction, federated learning
+      for medical imaging, and structured pruning and sparse fine-tuning of language models.
+    </p>
+    <p>
+      I supervise PhD, master's and engineering capstone (PFE) projects. Students interested in reinforcement learning,
+      multi-agent systems or efficient LLMs are welcome to <a href="mailto:badr.hirchoua@gmail.com">get in touch</a>.
+    </p>
+    <div class="tags" style="margin-top:18px">
+      <span>Deep Reinforcement Learning</span><span>Multi-Agent Systems</span><span>Quantitative Finance</span>
+      <span>LLM Fine-Tuning (LoRA / PEFT)</span><span>Graph Representation Learning</span>
+      <span>Explainable AI</span><span>Federated Learning</span>
+    </div>
+  </section>
+
+  <section id="updates">
+    <h2>Updates</h2>
+    <table class="updates">
+      <tr><td class="date">2026</td><td><em>Structured Pruning of Small Language Models</em> (GQA-aware attention and MLP compression with LoRA recovery) published in <em>IJASCA</em>.</td></tr>
+      <tr><td class="date">2026</td><td><em>React-D3QN</em>, a concept-drift-aware dueling double DQN for edge intrusion detection, published in <em>Cybersecurity</em> (Springer).</td></tr>
+      <tr><td class="date">2026</td><td><em>Dyn-βRW: Dynamic β-Random Walk for link prediction</em> published in <em>SOIC</em>.</td></tr>
+      <tr><td class="date">2026</td><td>Counterfactual analysis for transparent RL in algorithmic trading published in <em>SOIC</em>; exploration strategies for DRL portfolio management presented at <em>IRASET 2026</em>.</td></tr>
+      <tr><td class="date">2025</td><td>Work on AR weather customization and trust in autonomous vehicles presented at <em>IEEE ISMAR 2025</em> (Adjunct).</td></tr>
+      <tr><td class="date">2025</td><td>Papers at <em>ICDABI 2025</em> (robust federated learning for medical imaging), <em>ETECOM 2025</em> (LLMs for depression detection) and <em>ESAI 2025</em> (dual-model PPO for portfolios).</td></tr>
+    </table>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub-tools" id="filters"></div>
+    <div id="pub-list"></div>
+    <p style="font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:18px">
+      Full and up-to-date list on
+      <a href="https://www.scopus.com/authid/detail.uri?authorId=57200044095">Scopus</a>,
+      <a href="https://www.researchgate.net/profile/Badr-Hirchoua/research">ResearchGate</a> and
+      <a href="https://orcid.org/0000-0002-7843-041X">ORCID</a>.
+    </p>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>Courses I teach at ENSAM Casablanca, mainly for the IAGI engineering program:</p>
+    <div class="two-col">
+      <ul class="plain">
+        <li>Deep Reinforcement Learning</li>
+        <li>MLOps</li>
+        <li>DevOps</li>
+        <li>System Design</li>
+      </ul>
+      <ul class="plain">
+        <li>Java EE (JEE) Architecture</li>
+        <li>Object-Oriented Programming in Java</li>
+        <li>Augmented &amp; Virtual Reality</li>
+        <li>Supervision of capstone (PFE) projects</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Badr Hirchoua · ENSAM Casablanca</span>
+    <span><a href="mailto:badr.hirchoua@gmail.com">badr.hirchoua@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Publications data: edit here to add or change papers ----------
+   type: "journal" | "conference" | "chapter" | "preprint"                    */
+const ME = "Badr Hirchoua";
+const PUBS = [
+  { y: 2026, type: "journal", title: "Structured Pruning of Small Language Models: An Empirical Study on GQA-Aware Attention and MLP Compression with LoRA Recovery",
+    authors: ["Adnane Bakkou", ME, "Mouad Banane", "Naoufal Er-raji"], venue: "International Journal of Advances in Soft Computing and its Applications (IJASCA)", doi: "10.15849/ijasca.171" },
+  { y: 2026, type: "journal", title: "React-D3QN: Resilient Adaptive Concept-Drift-Aware Dueling Double Deep Q-Network for Robust Edge-Centric Intrusion Detection",
+    authors: ["Ibtissam Haddane", ME, "Hicham Moutachaouik"], venue: "Cybersecurity", doi: "10.1186/s42400-026-00558-7" },
+  { y: 2026, type: "journal", title: "Dyn-βRW: Dynamic β-Random Walk for Link Prediction",
+    authors: ["Asmaa Moussaddar", ME, "Ibrahim Guelzim"], venue: "Statistics, Optimization & Information Computing", doi: "10.19139/soic-2310-5070-4135" },
+  { y: 2026, type: "journal", title: "Unveiling the Black Box: Counterfactual Analysis for Transparent and Robust Reinforcement Learning in Algorithmic Trading",
+    authors: ["Abdelmounim Lefrayah", ME, "Mustapha Hain"], venue: "Statistics, Optimization & Information Computing", doi: "10.19139/soic-2310-5070-4109" },
+  { y: 2026, type: "conference", title: "The Role of Advanced Exploration Strategies in Deep Reinforcement Learning for Dynamic Financial Portfolio Management",
+    authors: ["Abdelmounim Lefrayah", ME, "Mustapha Hain"], venue: "6th International Conference on Innovative Research in Applied Science, Engineering and Technology (IRASET)", doi: "10.1109/IRASET68627.2026.11538691" },
+  { y: 2026, type: "conference", title: "Explainable Reinforcement Learning in Financial Trading: Visualizing and Interpreting Agent Decisions",
+    authors: ["Abdelmounim Lefrayah", ME, "Mustapha Hain", "Hicham Moutachaouik"], venue: "Lecture Notes in Networks and Systems, Springer", doi: "10.1007/978-3-032-18860-1_39" },
+  { y: 2026, type: "conference", title: "Reinforcement Learning in Financial Markets: Overcoming Uncertainty, Noise, and Ethical Challenges",
+    authors: ["Abdelmounim Lefrayah", ME, "Aziz Lmakri", "Mustapha Hain"], venue: "Lecture Notes in Networks and Systems, Springer", doi: "10.1007/978-3-032-11411-2_38" },
+  { y: 2026, type: "conference", title: "Single-Parameter Link Prediction: Balancing Sampling and Node Weighting",
+    authors: ["Asmaa Moussaddar", ME, "Ibrahim Guelzim"], venue: "Lecture Notes in Networks and Systems, Springer", doi: "10.1007/978-3-032-14430-0_35" },
+  { y: 2026, type: "conference", title: "Optimizing Deep Reinforcement Learning for Financial Markets: A Comparative Analysis of DQN, A2C, and PPO",
+    authors: ["Chaimae Khaled", ME, "Aziz Lmakri", "Hicham Moutachaouik", "Mustapha Hain"], venue: "Lecture Notes in Networks and Systems, Springer", doi: "10.1007/978-3-032-07785-1_9" },
+  { y: 2026, type: "conference", title: "The Influence of Uncertainty and Noise on Reinforcement Learning Performance in Financial Trading",
+    authors: ["Abdelmounim Lefrayah", ME, "Aziz Lmakri", "Mustapha Hain", "Hicham Moutachaouik"], venue: "Lecture Notes in Networks and Systems, Springer", doi: "10.1007/978-3-032-07785-1_51" },
+  { y: 2025, type: "conference", title: "Examining the Impact of AR Weather Customization on Trust in Autonomous Vehicles",
+    authors: ["Taha Lamine", "Thi Thanh Hoa Tran", ME, "Étienne Peillard", "James A. Walsh"], venue: "IEEE International Symposium on Mixed and Augmented Reality Adjunct (ISMAR-Adjunct)", doi: "10.1109/ISMAR-Adjunct68609.2025.00116" },
+  { y: 2025, type: "conference", title: "Evaluating the Robustness in Federated Learning for Medical Imaging",
+    authors: ["Halima Soulb", "Ibrahim Guelzim", ME, "Hammadi Nait-Charif"], venue: "6th International Conference on Data Analytics for Business and Industry (ICDABI)", doi: "10.1109/ICDABI67967.2025.11547694" },
+  { y: 2025, type: "conference", title: "General vs Domain-Specific Language Models for Depression Detection in Social Media and Clinical Texts: A Comparative Study",
+    authors: ["Karima Bouchriha", "Ibrahim Guelzim", ME, "Hammadi Nait-Charif"], venue: "IEEE International Conference on Emerging Trends in Engineering and Computing (ETECOM)", doi: "10.1109/ETECOM66111.2025.11319047" },
+  { y: 2025, type: "conference", title: "Dynamic Portfolio Management Using Dual-Model Proximal Policy Optimization",
+    authors: ["Chaimae Khaled", ME, "Mustapha Hain"], venue: "4th International Conference on Embedded Systems and Artificial Intelligence (ESAI)", doi: "10.1109/ESAI67033.2025.11438263" },
+  { y: 2025, type: "preprint", title: "Deep Q-Network Unplugged: Deep Reinforcement Learning with Prioritized Experience Replay",
+    authors: ["Abdelmounim Lefrayah", ME, "Aziz Lmakri", "Mustapha Hain", "Hicham Moutachaouik"], venue: "SSRN preprint", doi: "10.2139/ssrn.5337760" },
+  { y: 2024, type: "journal", title: "Forecasting Stock Market Returns Using Deep Learning and Time Series Techniques: A Comparative and Empirical Study Using Technical Indicators",
+    authors: ["Fahd Kalloubi", ME, "Salah Eddine Labiad", "Mouad Aterhi"], venue: "Multimedia Tools and Applications", doi: "10.1007/s11042-024-20321-9" },
+  { y: 2024, type: "conference", title: "Adaptive Self-Supervised Agent: Leveraging Deep Reinforcement Learning Through Strategic Precedence Estimation",
+    authors: [ME, "Imadeddine Mountasser", "Abdelali Zakrani", "Hicham Moutachaouik", "Mustapha Hain"], venue: "Lecture Notes in Networks and Systems, Springer", doi: "10.1007/978-3-031-74491-4_79" },
+  { y: 2023, type: "journal", title: "β-Random Walk: Collaborative Sampling and Weighting Mechanisms Based on a Single Parameter for Node Embeddings",
+    authors: [ME, "Saloua El Motaki"], venue: "Pattern Recognition", doi: "10.1016/j.patcog.2023.109730" },
+  { y: 2022, type: "journal", title: "Evolutionary DRL Environment: Transfer Learning-Based Genetic Algorithm",
+    authors: [ME, "Imadeddine Mountasser", "Brahim Ouhbi", "Bouchra Frikh"], venue: "Journal of Data Intelligence", doi: "10.26421/JDI3.3-3" },
+  { y: 2022, type: "journal", title: "A New Fuzzy MLE-Clustering Approach Based on Object-to-Group Probabilistic Distance Measure: From Anomaly Detection to Multi-Fault Classification in Datacenter Computational Nodes",
+    authors: ["Saloua El Motaki", ME, "Ali Yahyaouy"], venue: "Journal of Ambient Intelligence and Humanized Computing", doi: "10.1007/s12652-022-04205-0" },
+  { y: 2022, type: "chapter", title: "Topic Modeling for Short Texts: A Novel Modeling Method",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "AI and IoT for Sustainable Development in Emerging Countries, Springer", doi: "10.1007/978-3-030-90618-4_29" },
+  { y: 2022, type: "chapter", title: "A Novel Deep Learning Architecture Based IoT Time-Series for Energy Consumption Forecasting in Smart Households",
+    authors: ["Saloua El Motaki", ME], venue: "AI and IoT for Sustainable Development in Emerging Countries, Springer", doi: "10.1007/978-3-030-90618-4_6" },
+  { y: 2021, type: "journal", title: "Deep Reinforcement Learning Based Trading Agents: Risk Curiosity Driven Learning for Financial Rules-Based Policy",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "Expert Systems with Applications", doi: "10.1016/j.eswa.2020.114553" },
+  { y: 2021, type: "conference", title: "Evolutionary Deep Reinforcement Learning Environment: Transfer Learning-Based Genetic Algorithm",
+    authors: [ME, "Imadeddine Mountasser", "Brahim Ouhbi", "Bouchra Frikh"], venue: "International Conference on Information Integration and Web-based Applications & Services (iiWAS)", doi: "10.1145/3487664.3487698" },
+  { y: 2021, type: "conference", title: "Dynamic Knowledge Capitalization in Big Data Context: Monte Carlo Tree Search Based Reinforcement Learning",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "International Conference on Artificial Intelligence and Computer Vision (AICV)", doi: "10.1007/978-3-030-76346-6_64" },
+  { y: 2021, type: "chapter", title: "The COVID-19 Pandemic's Impact on Stock Markets and Economy: Deep Neural Networks Driving the Alpha Factors Ranking",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "EAI/Springer Innovations in Communication and Computing", doi: "10.1007/978-3-030-77185-0_14" },
+  { y: 2020, type: "journal", title: "A New Knowledge Capitalization Framework in the Big Data Context Through Shared Parameters Experiences",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh", "Ismail Khalil"], venue: "Transactions on Large-Scale Data- and Knowledge-Centered Systems", doi: "10.1007/978-3-662-62199-8_4" },
+  { y: 2019, type: "conference", title: "Dynamic Rules Extraction in Big Data Context for Knowledge Capitalization Systems",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "International Symposium on Ambient Intelligence (ISAmI)", doi: "10.1007/978-3-030-24097-4_18" },
+  { y: 2018, type: "conference", title: "Topic Hierarchies for Knowledge Capitalization Using Hierarchical Dirichlet Processes in Big Data Context",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "Advances in Intelligent Systems and Computing, Springer", doi: "10.1007/978-3-030-11928-7_54" },
+  { y: 2017, type: "conference", title: "A New Knowledge Capitalization Framework in Big Data Context",
+    authors: [ME, "Brahim Ouhbi", "Bouchra Frikh"], venue: "International Conference on Information Integration and Web-based Applications & Services (iiWAS)", doi: "10.1145/3151759.3151780" },
+  { y: 2017, type: "journal", title: "Data Intelligence in the Context of Big Data: A Survey",
+    authors: ["Hicham Moad Safhi", "Bouchra Frikh", ME, "Brahim Ouhbi", "Ismail Khalil"], venue: "Journal of Mobile Multimedia" },
+];
+
+/* ---------- Rendering ---------- */
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LABEL = { journal: "Journal", conference: "Conference", chapter: "Chapter", preprint: "Preprint" };
+
+function bibtex(p) {
+  const last = p.authors[0].split(" ").slice(-1)[0].toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
+  const word = p.title.toLowerCase().replace(/[^a-z ]/g, "").split(" ").find(w => w.length > 3) || "paper";
+  const key = `${last}${p.y}${word}`;
+  const kind = p.type === "journal" ? "article" : p.type === "preprint" ? "misc" : "inproceedings";
+  const field = p.type === "journal" ? "journal" : p.type === "preprint" ? "howpublished" : "booktitle";
+  const lines = [
+    `  title     = {${p.title}}`,
+    `  author    = {${p.authors.join(" and ")}}`,
+    `  ${field.padEnd(9)} = {${p.venue}}`,
+    `  year      = {${p.y}}`,
+  ];
+  if (p.doi) lines.push(`  doi       = {${p.doi}}`);
+  return `@${kind}{${key},\n${lines.join(",\n")}\n}`;
+}
+
+let filter = "all";
+function render() {
+  const list = PUBS.filter(p => filter === "all" || p.type === filter);
+  let html = "", year = null, n = list.length;
+  list.forEach((p, i) => {
+    if (p.y !== year) { if (year !== null) html += "</ol>"; year = p.y; html += `<div class="year">${year}</div><ol class="pubs">`; }
+    const authors = p.authors.map(a => a === ME ? `<span class="me">${esc(a)}</span>` : esc(a)).join(", ");
+    html += `<li><span class="num">[${n - i}]</span><div>
+      <div class="ptitle">${esc(p.title)}<span class="badge">${LABEL[p.type]}</span></div>
+      <div class="authors">${authors}</div>
+      <div class="venue">${esc(p.venue)}, ${p.y}</div>
+      <div class="plinks">${p.doi ? `<a href="https://doi.org/${p.doi}">DOI</a>` : ""}${p.pdf ? `<a href="${p.pdf}">PDF</a>` : ""}${p.code ? `<a href="${p.code}">Code</a>` : ""}<button data-i="${i}">Bib</button></div>
+      <pre class="bib" id="bib-${i}">${esc(bibtex(p))}</pre></div></li>`;
+  });
+  html += "</ol>";
+  document.getElementById("pub-list").innerHTML = html;
+  document.querySelectorAll(".plinks button").forEach(b =>
+    b.onclick = () => document.getElementById("bib-" + b.dataset.i).classList.toggle("open"));
+}
+
+function filters() {
+  const counts = PUBS.reduce((m, p) => (m[p.type] = (m[p.type] || 0) + 1, m), {});
+  const opts = [["all", `All (${PUBS.length})`], ...Object.keys(LABEL).filter(k => counts[k]).map(k => [k, `${LABEL[k]}s (${counts[k]})`])];
+  const box = document.getElementById("filters");
+  box.innerHTML = opts.map(([k, l]) => `<button data-k="${k}" class="${k === filter ? "on" : ""}">${l}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.k; filters(); render(); });
+}
+
+filters(); render();
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* Show assets/profile.jpg if it exists, otherwise keep the initials. */
+(() => { const img = new Image(); img.alt = "Badr Hirchoua";
+  img.onload = () => { const p = document.getElementById("photo"); p.textContent = ""; p.appendChild(img); };
+  img.src = "assets/profile.jpg"; })();
+</script>
+</body>
+</html>
